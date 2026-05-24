@@ -1,0 +1,50 @@
+<!-- 🌟 HEADER -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}" style="font-family: 'Cinzel', serif; font-size: 30px; font-weight: bold; background: linear-gradient(to right, #f7971e, #ffd200); -webkit-background-clip: text; color: transparent;">
+            <i class="fas fa-store mr-2"></i> SHAGUN
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item px-2">
+                    <a class="nav-link" href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a>
+                </li>
+                <li class="nav-item px-2">
+                    <a class="nav-link" href="{% url 'products' %}"><i class="fas fa-tags"></i> Products</a>
+                </li>
+                <li class="nav-item px-2">
+                    <a class="nav-link" href="{% url 'cart' %}"><i class="fas fa-shopping-cart"></i>Cart</a>
+                </li>
+                <li class="nav-item px-2">
+                    <a class="nav-link" href="{% url 'about' %}">📖About us</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'wishlist' %}">🤍Wishlist</a>
+                </li>
+             {% if user.is_authenticated %}
+               <li class="nav-item">
+                 <a style="font-size: 1rem; color: white;"  class="nav-link disabled" href="#">🙋‍♀️Hiieee, {{ user.username }}</a>
+              </li>
+              <li class="nav-item">
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-link nav-link" >🚪Logout</button>
+                    </form>
+              </li>
+
+            {% else %}
+              <li class="nav-item">
+                 <a class="nav-link" href="{% url 'login' %}">🔐Login</a>
+              </li>
+             <li class="nav-item">
+               <a class="nav-link" href="{% url 'signup' %}">📝Signup</a>
+             </li>
+           {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

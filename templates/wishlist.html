@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">My Wishlist</h2>
+
+    {% if wishlist_items %}
+    <div class="row">
+        {% for item in wishlist_items %}
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 d-flex flex-column justify-content-between">
+                <img src="{{ item.product.image.url }}" class="card-img-top" style="height: 200px; object-fit: contain;" alt="{{ item.product.name }}">
+                <div class="card-body d-flex flex-column justify-content-between text-center">
+                    <h5 style="font-size: 0.9rem; color: #555;">{{ item.product.name }}</h5>
+                    <p style="font-size: 0.9rem; color: #555;">₹{{ item.product.price }}</p>
+                    {% if user.is_authenticated %}
+                      <a href="{% url 'add_to_cart' item.product.id %}" class="btn btn-info btn-sm w-100 mb-2">Add to Cart</a>
+                     <a href="{% url 'remove_from_wishlist' item.product.id %}" class="btn btn-secondary btn-sm w-100 mt-2">Remove</a>
+                    {% else %}
+                         <a href="{% url 'login' %}?next={% url 'wishlist' %}" class="btn btn-primary btn-sm w-100">Login to manage Wishlist</a>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p class="text-center">Your wishlist is empty.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block main %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+      <img src="{{ product.image.url }}" class="img-fluid mb-3" alt="{{ product.name }}">
+      <h2>{{ product.name }}</h2>
+      <h4 class="text-muted">₹{{ product.price }}</h4>
+      <p>{{ product.description }}</p>
+
+      <a href="{% url 'add_to_cart' product.id %}" class="btn btn-info mb-2">Add to Cart</a>
+      <a href="{% url 'add_to_wishlist' product.id %}" class="btn btn-outline-danger">❤️ Add to Wishlist</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

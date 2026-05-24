@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+<!-- 🌟 About Us Section -->
+<section class="py-5" style="background-color: #fff3e0;">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- Image -->
+            <div class="col-md-6 mb-4 mb-md-0">
+                <img src="{% static 'img/brandlogo.jfif' %}" alt="About SHAGUN" class="img-fluid rounded shadow-sm">
+            </div>
+            <!-- Text Content -->
+            <div class="col-md-6">
+                <h2 class="font-weight-bold text-warning mb-3" style="font-family: 'Cinzel', serif;">Our Story</h2>
+                <p style="font-size: 17px; line-height: 1.8;">
+                    Founded in the heart of Yamuna Nagar, <strong>SHAGUN Clothing</strong> began as a dream to bring traditional elegance and modern fashion together. Our goal? To make everyone feel confident and beautiful — without breaking the bank.
+                </p>
+                <p style="font-size: 17px; line-height: 1.8;">
+                    Each piece we offer is handpicked or designed with care, ensuring quality, comfort, and timeless style. Whether it's a festive celebration or daily wear, SHAGUN makes it effortlessly graceful.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 💡 Our Mission -->
+<section class="py-5" style="background: linear-gradient(to right, #fceabb, #f8b500);">
+    <div class="container text-center text-dark">
+        <h2 class="font-weight-bold mb-4" style="font-family: 'Cinzel', serif;">Our Mission</h2>
+        <p class="lead" style="max-width: 800px; margin: auto; font-size: 18px;">
+            To provide stylish, high-quality, and affordable clothing that celebrates Indian craftsmanship, empowers communities, and uplifts your everyday wardrobe.
+        </p>
+    </div>
+</section>
+
+<!-- 👥 Meet Our Team (Optional) -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center font-weight-bold text-warning mb-5" style="font-family: 'Cinzel', serif;">Meet Our Team</h2>
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <img src="{% static 'img/images - Copy.jfif' %}" class="rounded-circle shadow-sm mb-3" width="150" height="150" alt="Founder">
+                <h5 class="font-weight-bold mb-0">Vanshika Sharma</h5>
+                <small class="text-muted">Founder & Creative Director</small>
+            </div>
+            <div class="col-md-4 mb-4">
+                <img src="{% static 'img/designer.jfif' %}" class="rounded-circle shadow-sm mb-3" width="180" height="150" alt="Designer">
+                <h5 class="font-weight-bold mb-0">Mr.Amreek</h5>
+                <small class="text-muted">Lead Designer</small>
+            </div>
+            <div class="col-md-4 mb-4">
+                <img src="{% static 'img/manager.jpg' %}" class="rounded-circle shadow-sm mb-3" width="150" height="150" alt="Manager">
+                <h5 class="font-weight-bold mb-0">Shagun kamboj</h5>
+                <small class="text-muted">Operations Manager</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 📦 Why Choose Us -->
+<section class="py-5" style="background-color: #706f6f96;">
+    <div class="container text-white text-center">
+        <h2 class="font-weight-bold text-warning mb-4" style="font-family: 'Cinzel', serif;">Why Choose SHAGUN?</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <i class="fas fa-gem fa-3x mb-3 text-warning"></i>
+                <h5 class="font-weight-bold">Premium Quality</h5>
+                <p>Handpicked fabrics and premium stitching for long-lasting comfort and elegance.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <i class="fas fa-rupee-sign fa-3x mb-3 text-warning"></i>
+                <h5 class="font-weight-bold">Affordable Prices</h5>
+                <p>Luxury shouldn't be expensive. Style made affordable for everyone.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <i class="fas fa-heart fa-3x mb-3 text-warning"></i>
+                <h5 class="font-weight-bold">Customer First</h5>
+                <p>We’re here for you. Responsive support and satisfaction guaranteed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Login</h2>
+
+    <form id="loginForm" method="POST" class="w-50 mx-auto" autocomplete="off" novalidate>
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label for="id_username" class="form-label">Username:</label>
+        <input 
+            type="text" 
+            name="username" 
+            id="id_username" 
+            class="form-control" 
+            autocomplete="username" 
+            value="{{ form.username.value|default_if_none:'' }}" 
+            required
+        >
+    </div>
+
+     <div class="mb-3">
+        <label for="id_password" class="form-label">Password:</label>
+        <input 
+            type="password" 
+            name="password" 
+            id="id_password" 
+            class="form-control" 
+            autocomplete="new-password" 
+            required
+        >
+    </div> 
+
+    <div class="form-check mb-3">
+        <input type="checkbox" name="remember_me" id="id_remember_me" class="form-check-input">
+        <label for="id_remember_me" class="form-check-label">Remember Me</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Login</button>
+</form>
+
+    <p class="text-center mt-3">
+        Don't have an account? <a href="{% url 'signup' %}">Sign up</a>
+    </p>
+</div>
+
+<!-- ✅ JavaScript to store and load credentials -->
+<script>
+document.getElementById('loginForm').addEventListener('submit', function (e) {
+    const remember = document.getElementById('id_remember_me').checked;
+    const username = document.getElementById('id_username').value;
+    const password = document.getElementById('id_password').value;
+
+    if (remember) {
+        localStorage.setItem('savedUsername', username);
+        localStorage.setItem('savedPassword', password);
+    } else {
+        localStorage.removeItem('savedUsername');
+        localStorage.removeItem('savedPassword');
+    }
+});
+</script>
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+    const savedUsername = localStorage.getItem('savedUsername');
+    const savedPassword = localStorage.getItem('savedPassword');
+
+    if (savedUsername) {
+        document.getElementById('id_username').value = savedUsername;
+        document.getElementById('id_remember_me').checked = true;
+    }
+    if (savedPassword) {
+        document.getElementById('id_password').value = savedPassword;
+    }
+});
+</script>
+{% endblock %}
